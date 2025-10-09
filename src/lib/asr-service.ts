@@ -36,8 +36,7 @@ export class ASRService {
   }
 
   async streamTranscribe(
-    audioStream: ReadableStream<Uint8Array>,
-    onPartial: (text: string) => void
+    audioStream: ReadableStream<Uint8Array>
   ): Promise<TranscriptionResult> {
     const chunks: Uint8Array[] = [];
     const reader = audioStream.getReader();

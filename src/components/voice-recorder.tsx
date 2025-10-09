@@ -8,14 +8,12 @@ import { cn } from '@/lib/utils';
 
 interface VoiceRecorderProps {
   onRecordingComplete: (audioBlob: Blob, duration: number) => void;
-  onTranscriptionUpdate?: (text: string) => void;
   isTranscribing?: boolean;
   className?: string;
 }
 
 export function VoiceRecorder({
   onRecordingComplete,
-  onTranscriptionUpdate,
   isTranscribing = false,
   className,
 }: VoiceRecorderProps) {

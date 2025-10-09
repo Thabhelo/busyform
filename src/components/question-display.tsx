@@ -7,7 +7,6 @@ import { VoiceRecorder } from './voice-recorder';
 import { Input } from './ui/input';
 import { Button } from './ui/button';
 import { Card } from './ui/card';
-import { cn } from '@/lib/utils';
 
 interface QuestionDisplayProps {
   question: Question;

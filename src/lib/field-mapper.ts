@@ -121,7 +121,7 @@ Return a JSON object with:
             break;
 
           case 'enum':
-            if (Array.isArray(rule.rule) && !rule.rule.includes(value)) {
+            if (Array.isArray(rule.rule) && !rule.rule.includes(value as never)) {
               issues.push(rule.message);
             }
             break;
