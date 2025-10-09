@@ -105,7 +105,7 @@ export interface ExpansionOperation {
 
 export interface FieldMapping {
   questionId: string;
-  value: any;
+  value: unknown;
   confidence: number;
   issues?: string[];
   explainLog?: ExplainLogEntry[];

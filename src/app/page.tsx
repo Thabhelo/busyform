@@ -85,7 +85,7 @@ export default function HomePage() {
                 <Zap className="h-10 w-10 text-primary mb-2" />
                 <CardTitle>Shorthand → Fullhand</CardTitle>
                 <CardDescription>
-                  "tmrw 3p conf rm A" becomes "Tomorrow at 3:00 PM in Conference Room A" automatically.
+                  &ldquo;tmrw 3p conf rm A&rdquo; becomes &ldquo;Tomorrow at 3:00 PM in Conference Room A&rdquo; automatically.
                 </CardDescription>
               </CardHeader>
             </Card>
@@ -95,7 +95,7 @@ export default function HomePage() {
                 <Clock className="h-10 w-10 text-primary mb-2" />
                 <CardTitle>Adaptive Pacing</CardTitle>
                 <CardDescription>
-                  Switches to rapid mode when you're rushing. One-tap suggested answers, skip long components.
+                  Switches to rapid mode when you&apos;re rushing. One-tap suggested answers, skip long components.
                 </CardDescription>
               </CardHeader>
             </Card>
@@ -149,7 +149,7 @@ export default function HomePage() {
                   <CardHeader>
                     <CardTitle>Answer-Now/Structure-Later</CardTitle>
                     <CardDescription>
-                      Dump your thoughts in any format—voice, shorthand, rambles. We'll structure it with AI and show you exactly how.
+                      Dump your thoughts in any format—voice, shorthand, rambles. We&apos;ll structure it with AI and show you exactly how.
                     </CardDescription>
                   </CardHeader>
                 </Card>

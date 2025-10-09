@@ -11,7 +11,7 @@ import { cn } from '@/lib/utils';
 
 interface QuestionDisplayProps {
   question: Question;
-  onAnswer: (value: any, audioBlob?: Blob) => void;
+  onAnswer: (value: unknown, audioBlob?: Blob) => void;
   onSkip?: () => void;
   isTranscribing?: boolean;
   autoTranscribedText?: string;
@@ -224,6 +224,7 @@ export function QuestionDisplay({
 
           {question.mediaUrl && (
             <div className="rounded-lg overflow-hidden">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={question.mediaUrl}
                 alt="Question media"

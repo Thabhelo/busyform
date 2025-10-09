@@ -92,7 +92,7 @@ Return a JSON object with:
     return prompt;
   }
 
-  private validateExtraction(value: any, question: Question): string[] {
+  private validateExtraction(value: unknown, question: Question): string[] {
     const issues: string[] = [];
 
     if (question.requiredness === 'required' && (value === null || value === undefined || value === '')) {
@@ -114,7 +114,7 @@ Return a JSON object with:
           case 'range':
             if (typeof value === 'number' && Array.isArray(rule.rule)) {
               const [min, max] = rule.rule;
-              if (value < min || value > max) {
+              if (typeof min === 'number' && typeof max === 'number' && (value < min || value > max)) {
                 issues.push(rule.message);
               }
             }

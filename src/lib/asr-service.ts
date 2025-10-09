@@ -49,7 +49,7 @@ export class ASRService {
         chunks.push(value);
       }
 
-      const audioBlob = new Blob(chunks, { type: 'audio/webm' });
+      const audioBlob = new Blob(chunks as BlobPart[], { type: 'audio/webm' });
       return await this.transcribe(audioBlob);
     } catch (error) {
       console.error('Stream transcription error:', error);
