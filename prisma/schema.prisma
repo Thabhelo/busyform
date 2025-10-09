@@ -1,0 +1,231 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String    @id @default(cuid())
+  email         String?   @unique
+  name          String?
+  emailVerified DateTime?
+  image         String?
+  password      String?
+  accounts      Account[]
+  sessions      Session[]
+  organizations OrganizationMember[]
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String?
+  access_token      String?
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String?
+  session_state     String?
+  user              User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+model Organization {
+  id        String               @id @default(cuid())
+  name      String
+  plan      String               @default("free")
+  settings  Json?
+  members   OrganizationMember[]
+  forms     Form[]
+  createdAt DateTime             @default(now())
+  updatedAt DateTime             @updatedAt
+}
+
+model OrganizationMember {
+  id             String       @id @default(cuid())
+  organizationId String
+  userId         String
+  role           String       @default("member")
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  user           User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt      DateTime     @default(now())
+
+  @@unique([organizationId, userId])
+}
+
+model Form {
+  id                   String         @id @default(cuid())
+  organizationId       String
+  title                String
+  description          String?
+  schema               Json
+  theme                Json?
+  branchingRules       Json?
+  requiredenessPolicy  Json?
+  validationRules      Json?
+  shorthandDictionary  Json?
+  privacySettings      Json?
+  status               String         @default("draft")
+  organization         Organization   @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  formSessions         FormSession[]
+  integrations         Integration[]
+  analytics            Analytics[]
+  createdAt            DateTime       @default(now())
+  updatedAt            DateTime       @updatedAt
+
+  @@index([organizationId])
+}
+
+model Respondent {
+  id           String        @id @default(cuid())
+  contactHash  String        @unique
+  channels     Json?
+  consentFlags Json?
+  metadata     Json?
+  sessions     FormSession[]
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+}
+
+model FormSession {
+  id                String     @id @default(cuid())
+  formId            String
+  respondentId      String?
+  magicToken        String     @unique
+  state             Json?
+  progress          Json?
+  currentQuestionId String?
+  completionRate    Float      @default(0)
+  status            String     @default("in_progress")
+  startedAt         DateTime   @default(now())
+  lastActivityAt    DateTime   @default(now())
+  completedAt       DateTime?
+  expiresAt         DateTime?
+  deviceInfo        Json?
+  form              Form       @relation(fields: [formId], references: [id], onDelete: Cascade)
+  respondent        Respondent? @relation(fields: [respondentId], references: [id], onDelete: SetNull)
+  responses         Response[]
+  followups         Followup[]
+
+  @@index([formId])
+  @@index([respondentId])
+  @@index([magicToken])
+}
+
+model Response {
+  id             String      @id @default(cuid())
+  sessionId      String
+  questionId     String
+  rawAudioUri    String?
+  rawText        String?
+  transcription  String?
+  mappedJson     Json?
+  confidence     Float?
+  explainLog     Json?
+  transformations Json?
+  isValidated    Boolean     @default(false)
+  validationErrors Json?
+  session        FormSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+
+  @@index([sessionId])
+  @@index([questionId])
+}
+
+model Followup {
+  id         String      @id @default(cuid())
+  sessionId  String
+  channel    String
+  templateId String?
+  content    Json
+  sendAt     DateTime
+  sentAt     DateTime?
+  status     String      @default("pending")
+  responseToken String?  @unique
+  session    FormSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  createdAt  DateTime    @default(now())
+  updatedAt  DateTime    @updatedAt
+
+  @@index([sessionId])
+  @@index([sendAt])
+  @@index([status])
+}
+
+model Integration {
+  id         String   @id @default(cuid())
+  formId     String
+  type       String
+  config     Json
+  isActive   Boolean  @default(true)
+  form       Form     @relation(fields: [formId], references: [id], onDelete: Cascade)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([formId])
+}
+
+model Analytics {
+  id               String   @id @default(cuid())
+  formId           String
+  date             DateTime @default(now())
+  metric           String
+  value            Float
+  dimensions       Json?
+  form             Form     @relation(fields: [formId], references: [id], onDelete: Cascade)
+  createdAt        DateTime @default(now())
+
+  @@index([formId])
+  @@index([date])
+  @@index([metric])
+}
+
+model ShorthandDomain {
+  id        String   @id @default(cuid())
+  name      String   @unique
+  rules     Json
+  isPublic  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  entityType String
+  entityId  String
+  action    String
+  userId    String?
+  metadata  Json?
+  ipAddress String?
+  userAgent String?
+  createdAt DateTime @default(now())
+
+  @@index([entityType, entityId])
+  @@index([userId])
+  @@index([createdAt])
+}
