@@ -2,10 +2,22 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.1.1] - 2025-10-08
+
+### Changed
+- Cleaned up codebase, removed unnecessary files
+- Updated domain to busyform.vip
+- Removed unused parameters and imports
+- Fixed TypeScript type issues
+- Configured proper git authorship
+
+### Removed
+- Unnecessary markdown documentation
+- Code bloat and unused props
+
 ## [0.1.0] - 2025-10-08
 
 ### Added
-
 - Next.js 15 foundation with TypeScript and App Router
 - Prisma database schema with 15+ models
 - Voice recorder component with WebAudio API
@@ -17,7 +29,6 @@ All notable changes to this project will be documented in this file.
 - Design system with Tailwind CSS and Framer Motion
 
 ### Technical
-
 - TypeScript strict mode enabled
 - Production build passing
 - ESLint configured
